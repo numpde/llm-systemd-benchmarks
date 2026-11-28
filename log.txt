@@ -1,0 +1,74 @@
+Final revised cohort outcome, 2026-11-28
+----------------------------------------
+The queue finished at 2026-11-28T11:54:29+00:00, after 1 hour 56 minutes 17 seconds.
+All fifteen configurations were attempted: thirteen complete passes and two
+runs stopped on the first LRU answer at the unchanged 4096-token limit.
+The three originally failed configurations each passed all nine requests.
+The queue's phase=failed and completed=false correctly reflect the two failed
+runs; this is not an all-pass cohort. All fifteen model/ingress restorations
+passed with empty cleanup errors. Every record retained both context exchanges
+and its warmup, with zero OOM/OOM-kill counters and at least 512 MiB GPU headroom.
+
+Retained totals: 121 scored responses (119 stop, two length), 30 context
+exchanges and 15 warmups. The native comparison contains 43 identity groups:
+39 complete workload groups contribute 117 rate samples; the four workload
+groups from failed runs contribute no rates. Successful answers in a failed
+run remain retained but do not enter complete-run speed statistics.
+
+The failed Qwen Q6_K_XL LRU answer used 4096 visible tokens in 309.741 seconds
+without reasoning. Maya's failed LRU used 4096 total completion tokens in
+342.642 seconds, including long reasoning; only 1540 visible tokens remained.
+Maya does not enforce the requested numeric thinking budget, as the earlier
+256- and 8-token behavior probes already demonstrated. Retain both failures
+under the user's selected 4K policy; no larger cap, altered prompt or passing
+retry replaces them. These tests measure response completion and speed, not
+coding correctness. Rates stay separated by workload, actual cache counters,
+model/tokenizer, context, source and requested protocol.
+
+Final native record inventory on ProArt (PASS means all nine scored answers;
+FAIL means the native run stopped on the retained capped response):
+  qualification/speed/models/gpt-oss-20b-mxfp4/blackwell24/20261128T095837Z-d617d108.json
+    PASS; context=32768; samples=9; restored=true; 350580 bytes
+    SHA-256 a16262172eb55b957560178718d7b9c56b6b828bfea7bb8fb8697b071a5833a6
+  qualification/speed/models/deepseek-v4_1-flash-1017-gsq-rco-coder-iq2_xxs/ada16/20261128T100053Z-d6514dd5.json
+    PASS; context=65536; samples=9; restored=true; 597690 bytes
+    SHA-256 9bd7c6d6f8ba5c42b7244024b715af80046eb15285fccb9e9beaacc9e6807b2a
+  qualification/speed/models/qwen3_8-flash-next-nvfp4-dq6_k/blackwell24/20261128T102255Z-b14e8504.json
+    PASS; context=98304; samples=9; restored=true; 878946 bytes
+    SHA-256 59ba9e069e2d62be01bd5022d6ee37b88356705cf1bac61e14c985a7fa7fb191
+  qualification/speed/models/inkling-2-mini-nvfp4-mx8/blackwell24/20261128T102629Z-0084c089.json
+    PASS; context=98304; samples=9; restored=true; 836769 bytes
+    SHA-256 85a996983998bb50153c9106475e9e3987312f135f5b642a92f9883425dbc59d
+  qualification/speed/models/inkling-2-mini-nvfp4-mx8/blackwell24/20261128T102909Z-96d9bf95.json
+    PASS; spec1 control; context=98304; samples=9; restored=true; 837019 bytes
+    SHA-256 59486ca22eb38e8d9eef0fb554e35de3bfacc4ad4bd886ed4950df2599c97113
+  qualification/speed/models/ternary-bonsai-2_5-27b-q2_0-mtp/blackwell24/20261128T103202Z-48eda139.json
+    PASS; context=65536; samples=9; restored=true; 632926 bytes
+    SHA-256 1b18b1475b1108791fa4df85c37b1b626717762f92d19671d3a740e62020a456
+  qualification/speed/models/qwen3-coder-30b-a3b-instruct-q4_k_m/blackwell24/20261128T103720Z-8eda8151.json
+    PASS; context=131072; samples=9; restored=true; 1128698 bytes
+    SHA-256 d575fd194f047f6b5251bd5118f75d830a65130552d492848ff837b927afb43f
+  qualification/speed/models/gpt-oss-20b-antidoom-q4_k_m/blackwell24/20261128T104318Z-510ca807.json
+    PASS; context=65536; samples=9; restored=true; 593049 bytes
+    SHA-256 fa609c7734a655abfe8f03ba54602560b2bd0e9a562d00e47789167d13b54871
+  qualification/speed/models/gpt-oss-120b-mxfp4/blackwell24/20261128T104550Z-54127836.json
+    PASS; context=65536; samples=9; restored=true; 633385 bytes
+    SHA-256 af0aa28db90d9dbd38402d24e28106309046c783c8d8e8501a6d61aa423dc6e6
+  qualification/speed/models/deepseek-v4_1-flash-1017-gsq-rco-coder-iq2_xxs/blackwell24/20261128T105751Z-735b0904.json
+    PASS; context=98304; samples=9; restored=true; 852261 bytes
+    SHA-256 bc14c7368b06b7334f27c6fa9f52672fb6a0737fc94efe899e168586078741ac
+  qualification/speed/models/qwen3_8-27b-ud-q6_k_xl/blackwell24-ada16/20261128T111234Z-91a1b0fc.json
+    FAIL; context=65536; samples=2; restored=true; 551578 bytes
+    SHA-256 59a4ab507f3501660a4a473ec62ee7d02ca4adc2e9b00dd4bc037e846a36c7d2
+  qualification/speed/models/qwen3_8-flash-next-gsq-rco-coder-iq1_m/blackwell24-ada16/20261128T112043Z-fa94d705.json
+    PASS; context=65536; samples=9; restored=true; 603651 bytes
+    SHA-256 a2104f2bdadfeb999e3d534350f68738c8de75e278226fad15625b22b4c19f14
+  qualification/speed/models/ternary-bonsai-2_5-27b-q2_0-mtp/ada16/20261128T112635Z-c21c98c4.json
+    PASS; context=65536; samples=9; restored=true; 614340 bytes
+    SHA-256 e56c548a467d9b45ba118c76471100fa5d4664cbf370ec5753f7e4780f96dc83
+  qualification/speed/models/qwen3_8-27b-quasar-nvfp4/blackwell24/20261128T113603Z-01d0c24a.json
+    PASS; context=98304; samples=9; restored=true; 888342 bytes
+    SHA-256 94120b2f1017b50f9bc88629695e872eeebcadabb391a7f3d095ae9fa5f04b69
+  qualification/speed/models/minimax-m3_1-flash-maya-s/blackwell24/20261128T114124Z-89fc0553.json
+    FAIL; context=65536; samples=2; restored=true; 557095 bytes
+    SHA-256 ed5184556773225342f1b81290b47cb3f6cead7563f16fad8d0f03b1676293b2
