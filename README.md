@@ -2,8 +2,6 @@
 
 [Open the results](https://numpde.github.io/llm-systemd-benchmarks/)
 
-Response speed and memory use on ProArt: local models answering the same three coding prompts, one request at a time.
-
 ## System
 
 - GPU 0: NVIDIA RTX PRO 4000 Blackwell · 24,467 MiB VRAM · 145 W
