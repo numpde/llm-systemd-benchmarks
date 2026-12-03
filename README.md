@@ -19,6 +19,7 @@ Package sizes count files on disk, including bundled helpers. Per-run RAM and VR
 |---|---:|---|
 | deepseek-v4_1-flash-1017-gsq-rco-coder-iq2_xxs | 171.08 GiB | [Upstream](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017); download origin unrecorded |
 | ernie-5_5-flash-preview-mxfp4 | 155.27 GiB | [Download](https://huggingface.co/florian862-art/ERNIE-5.5-Flash-Preview-Basalt/tree/55ed83de7bf83a7e70c6741526acec10486489d9) |
+| flint-1_1-ud-q4_k_xl | 23.38 GiB | [Download](https://huggingface.co/unsloth/flint-v1.1-GGUF/tree/3a53d35c54c9cc25c24d535df4d262e10ab04b33) |
 | gpt-oss-120b-mxfp4 | 59.03 GiB | [Upstream](https://huggingface.co/openai/gpt-oss-120b); download origin unrecorded |
 | gpt-oss-20b-antidoom-q4_k_m | 14.72 GiB | [Download](https://huggingface.co/mradermacher/gpt-oss-20b-antidoom-GGUF/tree/a468956b1aaf42d526e29c4f1c5c496673ff695e) |
 | gpt-oss-20b-mxfp4 | 11.28 GiB | [Upstream](https://huggingface.co/openai/gpt-oss-20b); download origin unrecorded |
